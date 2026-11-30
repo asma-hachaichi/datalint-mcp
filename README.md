@@ -49,6 +49,10 @@ folders it may read:
 }
 ```
 
+datalint is also listed on mcprush, with its security scan and install steps for other clients:
+
+[![datalint MCP server](https://mcprush.com/badge/datalint-mcp/card.svg)](https://mcprush.com/to/datalint-mcp?ref=badge)
+
 ## What to ask
 
 - "Audit `customers.csv` for duplicates before I import it into our CRM."
