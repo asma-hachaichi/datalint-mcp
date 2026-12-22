@@ -33,6 +33,7 @@ eval = ["anthropic>=2.14,<3"]
 [project.urls]
 Homepage = "https://github.com/asma-hachaichi/datalint-mcp"
 Issues = "https://github.com/asma-hachaichi/datalint-mcp/issues"
+Author = "https://asma-hachaichi.github.io/portfolio/"
 
 [project.scripts]
 datalint-mcp = "datalint_mcp.server:main"

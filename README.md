@@ -202,6 +202,11 @@ To try it on sample data, allow the `examples` folder and ask Claude to audit
 [`make_shop_db.py`](https://github.com/asma-hachaichi/datalint-mcp/blob/main/examples/make_shop_db.py)
 rebuilds the database and lists every planted problem.
 
+## Author
+
+Built by [Asma Hachaichi](https://asma-hachaichi.github.io/portfolio/), an AI engineer who builds
+AI agents, MCP servers and the model-in-the-loop evals that test them.
+
 ## License
 
 MIT
