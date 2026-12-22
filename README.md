@@ -1,6 +1,7 @@
 # datalint-mcp
 
 [![tests](https://github.com/asma-hachaichi/datalint-mcp/actions/workflows/tests.yml/badge.svg)](https://github.com/asma-hachaichi/datalint-mcp/actions/workflows/tests.yml)
+[![datalint-mcp MCP server](https://glama.ai/mcp/servers/asma-hachaichi/datalint-mcp/badges/score.svg)](https://glama.ai/mcp/servers/asma-hachaichi/datalint-mcp)
 
 **Let Claude audit your data before you trust it.** datalint is an MCP server and Claude
 skill. Point Claude at a CSV or Parquet file, an Excel workbook or a SQLite database and ask
