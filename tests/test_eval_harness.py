@@ -56,7 +56,8 @@ async def test_good_audit_passes_every_check():
     run = await run_scenario(model, sc.OUTLIER, "claude-opus-5-5")
     assert run.error is None
     assert [c.name for c in run.tool_calls] == ["load_dataset", "find_outliers"]
-    assert '"row_number": 37' in run.tool_calls[1].result.replace("'", '"')
+    # mcp 2.4 sends its JSON without spaces, 2.3 with them
+    assert '"row_number":37' in run.tool_calls[1].result.replace(" ", "")
     assert all(r.passed for r in score(sc.OUTLIER, run))
 
 
