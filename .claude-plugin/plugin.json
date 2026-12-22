@@ -2,7 +2,7 @@
   "name": "datalint",
   "version": "0.2.0",
   "description": "Let Claude audit your data: missing values, duplicates, outliers, broken keys, orphaned references and personal data, in CSV, Excel, Parquet and SQLite files.",
-  "author": { "name": "Asma Hachaichi" },
+  "author": { "name": "Asma Hachaichi", "url": "https://asma-hachaichi.github.io/portfolio/" },
   "homepage": "https://github.com/asma-hachaichi/datalint-mcp",
   "repository": "https://github.com/asma-hachaichi/datalint-mcp",
   "license": "MIT",
