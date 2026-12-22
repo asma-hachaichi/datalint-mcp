@@ -3,10 +3,12 @@ name: release
 # Push a tag like v0.1.0 to publish that version to PyPI, then to the MCP Registry.
 #
 # PyPI uses an API token in the PYPI_API_TOKEN secret, scoped to the datalint-mcp project.
-# PyPI trusted publishing (OIDC) can't work for this repo yet: GitHub gives repositories
-# created after July 15, 2026 an "immutable" OIDC subject (repo:owner@id/repo@id:...) that
-# can't be switched off, and PyPI only accepts the classic one (pypi/warehouse#19405).
-# Once PyPI supports it, go back to trusted publishing and delete the token.
+# PyPI trusted publishing would need no token. It failed for v0.1.0 because PyPI found no
+# publisher matching this repo, most likely a mismatch in the details entered there. (GitHub's
+# newer OIDC subject format is not the cause: PyPI ignores the subject.) It works for
+# asma-hachaichi/toolshift. To switch: on PyPI, add a publisher with owner asma-hachaichi,
+# repository datalint-mcp, workflow release.yml and no environment, then give the pypi job
+# `id-token: write`, drop `password` and `attestations`, and delete the token.
 #
 # The MCP Registry still signs in with GitHub OIDC, so it needs no secret.
 on:

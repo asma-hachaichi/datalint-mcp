@@ -159,7 +159,7 @@ To check a change before you push it, using your Claude Code login:
 
 ```powershell
 .venv\Scripts\Activate.ps1
-pip install "git+https://github.com/asma-hachaichi/toolshift@v0.4.0"
+pip install toolshift
 git worktree add ..\datalint-main main
 toolshift snapshot --config toolshift.yaml --server-dir ..\datalint-main --out .toolshift\main.json
 toolshift snapshot --config toolshift.yaml --out .toolshift\pr.json

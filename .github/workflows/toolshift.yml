@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: asma-hachaichi/toolshift/action/snapshot@v0.4.0
+      - uses: asma-hachaichi/toolshift/action/snapshot@v0.4.1
         with:
           config: toolshift.yaml
           install: pip install -e .
