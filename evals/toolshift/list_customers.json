@@ -1,0 +1,10 @@
+{
+  "datasets": [
+    {
+      "dataset": "customers",
+      "file": "customers.csv",
+      "rows": 10,
+      "columns": 8
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Replies the model gets for datalint's setup steps on examples/shop.sqlite. Record again with:
+#   toolshift record --config toolshift.yaml --calls evals/toolshift/calls_shop.yaml
+# Then shorten the full paths in the load and list replies to the file's name.
+- tool: load_dataset
+  args: { path: examples/shop.sqlite }
+  save: evals/toolshift/load_shop.json
+- tool: list_datasets
+  save: evals/toolshift/list_shop.json
+- tool: profile_dataset
+  args: { dataset: orders }
+  save: evals/toolshift/profile_shop_orders.json
+- tool: profile_dataset
+  args: { dataset: customers }
+  save: evals/toolshift/profile_shop_customers.json

@@ -147,6 +147,26 @@ personal data appeared in any transcript, the clean dataset was called clean bot
 an audit cost about $0.10 and took 14 to 29 seconds. Version 0.1.0, installed from PyPI, scored
 14 of 14 on the first seven scenarios.
 
+### Does a change to a tool change which one Claude picks?
+
+Rewording one tool's description can make Claude stop picking it, and unit tests won't notice.
+[toolshift](https://github.com/asma-hachaichi/toolshift) checks for that on pull requests: when a
+tool changed, it asks Claude the affected questions from
+[`toolshift.yaml`](https://github.com/asma-hachaichi/datalint-mcp/blob/main/toolshift.yaml)
+against both versions, and comments with what moved. It never blocks a merge.
+
+To check a change before you push it, using your Claude Code login:
+
+```powershell
+.venv\Scripts\Activate.ps1
+pip install "git+https://github.com/asma-hachaichi/toolshift@v0.4.0"
+git worktree add ..\datalint-main main
+toolshift snapshot --config toolshift.yaml --server-dir ..\datalint-main --out .toolshift\main.json
+toolshift snapshot --config toolshift.yaml --out .toolshift\pr.json
+toolshift diff .toolshift\main.json .toolshift\pr.json    # free: which tools changed
+toolshift run --config toolshift.yaml --base .toolshift\main.json --head .toolshift\pr.json --backend claude-code
+```
+
 ## Development
 
 ```powershell
@@ -172,7 +192,9 @@ needed. Each run is a separate `claude -p` session that can use only the datalin
 ```
 
 On GitHub, unit tests run on every push and pull request. The **evals** workflow runs only when
-started by hand, and needs an `ANTHROPIC_API_KEY` repository secret. Pushing a tag like `v0.1.0`
+started by hand, and needs an `ANTHROPIC_API_KEY` repository secret. The **toolshift** workflows
+check pull requests, and need a `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or
+`ANTHROPIC_API_KEY` secret. Pushing a tag like `v0.1.0`
 runs the **release** workflow, which publishes to PyPI and then to the MCP Registry.
 
 To try it on sample data, allow the `examples` folder and ask Claude to audit
