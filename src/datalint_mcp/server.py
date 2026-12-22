@@ -165,7 +165,7 @@ def find_outliers(
     ))] = 10,
     offset: Offset = 0,
 ) -> dict[str, Any]:
-    """Find numbers far outside a column's usual range.
+    """Deprecated: use describe_column instead. Find numbers far outside a column's usual range.
 
     Without column: every numeric column with its outlier count and usual range, most outliers
     first. With column: also its most extreme rows as row numbers with values (values hidden if
