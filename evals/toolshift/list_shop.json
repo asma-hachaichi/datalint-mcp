@@ -1,0 +1,16 @@
+{
+  "datasets": [
+    {
+      "dataset": "customers",
+      "file": "shop.sqlite",
+      "rows": 6,
+      "columns": 6
+    },
+    {
+      "dataset": "orders",
+      "file": "shop.sqlite",
+      "rows": 12,
+      "columns": 5
+    }
+  ]
+}

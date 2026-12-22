@@ -1,0 +1,32 @@
+name: toolshift evaluate
+
+# The half that calls Claude, comments on the pull request and sets the "toolshift" status. It
+# runs from main and never runs the pull request's code. It needs one repository secret:
+# CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`) or ANTHROPIC_API_KEY.
+on:
+  workflow_run:
+    workflows: [toolshift]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+  statuses: write
+
+concurrency:
+  group: toolshift-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
+jobs:
+  evaluate:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: asma-hachaichi/toolshift/action/evaluate@v0.4.0
+        with:
+          config: toolshift.yaml
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          fail-on: never   # advisory: it comments, but does not block merging

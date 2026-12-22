@@ -1,0 +1,20 @@
+name: toolshift
+
+# Does this pull request change which datalint tool Claude picks? This half lists the tools on
+# main and on the pull request. It runs the pull request's code, so it gets no secrets.
+# toolshift-evaluate.yml asks the model and comments.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: asma-hachaichi/toolshift/action/snapshot@v0.4.0
+        with:
+          config: toolshift.yaml
+          install: pip install -e .

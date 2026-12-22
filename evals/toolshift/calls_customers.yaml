@@ -1,0 +1,11 @@
+# Replies the model gets for datalint's setup steps on examples/customers.csv. Record again with:
+#   toolshift record --config toolshift.yaml --calls evals/toolshift/calls_customers.yaml
+# Then shorten the full paths in the load and list replies to the file's name.
+- tool: load_dataset
+  args: { path: examples/customers.csv }
+  save: evals/toolshift/load_customers.json
+- tool: list_datasets
+  save: evals/toolshift/list_customers.json
+- tool: profile_dataset
+  args: { dataset: customers }
+  save: evals/toolshift/profile_customers.json
